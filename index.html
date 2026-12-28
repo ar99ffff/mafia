@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لعبة المافيا</title>
+<meta name="claude:search" content="لعبة مافيا بالعربي على موبايل واحد: اللاعبين حول طاولة، تختار عددهم وعدد المافيا وبطاقات القاضي والطبيب والمحقق، وكل لاعب يقلب بطاقته بالسر، وتنتهي بعد آخر لاعب. Arabic Mafia / Werewolf role dealing game with an illustrated night city, a red card table and character cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0a2028"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="المافيا">
+<style>@font-face{font-family:Lalezar;src:url(lalezar-arabic.woff2);unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:Lalezar;src:url(lalezar-latin.woff2);unicode-range:U+0000-00FF}</style>
+<style>
+:root{color-scheme:dark;--ink:#fff4df;--soft:#cfe0dc;--red:#d9263c;--glass:#0a2028b8;--edge:#ffffff2e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}html{overflow-x:clip}
+body{margin:0;background:#0a2028;color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
+h1,h2,p{margin:0}h1,h2,.go,.num{font-family:Lalezar,"SF Arabic",sans-serif;font-weight:400;line-height:1.1}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;min-height:44px;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+button:active{transform:scale(.95)}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #ffe3a1;outline-offset:3px}
+.go{width:100%;min-height:62px;border-radius:31px;font-size:28px;color:#fff;background:linear-gradient(#ee4456,#c3162d);box-shadow:inset 0 2px 0 #ffffff55,inset 0 -4px 0 #7d0a1b66,0 10px 24px #0007}
+.alt{width:100%;min-height:52px;border-radius:26px;background:var(--glass);border:1px solid var(--edge);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.cloud{animation:drift 60s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(46px)}}
+</style>
+<svg id="scene" viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="s1" x2="0" y2="1"><stop stop-color="#0a2430"/><stop offset=".45" stop-color="#1f5a66"/><stop offset=".78" stop-color="#d97b5c"/></linearGradient><linearGradient id="s2" x2="0" y2="1"><stop stop-color="#1b4a56"/><stop offset="1" stop-color="#0f323d"/></linearGradient><radialGradient id="s3"><stop stop-color="#ffe3a1" stop-opacity=".5"/><stop offset="1" stop-color="#ffe3a1" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#s1)" d="M-400 0h1200v860H-400z"/>
+<g fill="#fff4df"><circle cx="40" cy="60" r="1.6"/><circle cx="118" cy="30" r="1.2"/><circle cx="170" cy="118" r="1.5"/><circle cx="70" cy="170" r="1.2"/><circle cx="230" cy="44" r="1.4"/><circle cx="372" cy="210" r="1.5"/><circle cx="28" cy="270" r="1.3"/><circle cx="-60" cy="120" r="1.6"/><circle cx="470" cy="70" r="1.6"/><circle cx="520" cy="190" r="1.3"/><circle cx="-140" cy="50" r="1.4"/></g>
+<circle cx="318" cy="104" r="150" fill="url(#s3)"/><circle cx="318" cy="104" r="56" fill="#ffecc0"/><g fill="#efd193"><circle cx="300" cy="88" r="10"/><circle cx="336" cy="122" r="14"/><circle cx="334" cy="78" r="6"/></g>
+<g class="cloud" fill="#2d6a75"><path d="M210 158q10-22 34-16 14-20 38-8 26-8 34 14 24 0 26 14H204q-4-4 6-4zM-30 236q12-22 36-14 18-20 42-4 28-2 30 20H-36q-2-2 6-2z"/></g>
+<path fill="#7d5d63" d="M-400 520h470v-50h36v-40q22-40 44 0v40h40v30h60v-120l10-20 10 20v120h50v-56h60v40h420v260H-400z"/>
+<path fill="url(#s2)" d="M-400 600H20v-74h70v44h50v-70h64v90h40v-40h76v-66h56v96h424v280H-400z"/>
+<g fill="#ffcf6b"><path d="M36 546h12v18H36zM60 546h12v18H60zM156 520h12v18h-12zM180 552h12v18h-12zM262 570h12v16h-12zM330 506h12v18h-12zM352 538h12v18h-12zM-60 640h14v20h-14zM470 640h14v20h-14zM540 660h14v20h-14z"/></g>
+<path fill="#0a222b" d="M-400 700H60l50-34 50 34h110v-40h30v40h500v160H-400z"/>
+</svg>
+<style>
+main{max-width:460px;min-height:100%;margin:auto;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.logo{font-size:60px;text-shadow:0 4px 0 #8e0d1f,0 10px 22px #0009;padding-inline-start:4px}
+.table{position:relative;width:100%;aspect-ratio:1/.92;margin-top:-10px}
+.felt{position:absolute;inset:13% 12% 15%;border-radius:50%;background:radial-gradient(#cf2d42,#8c1226 70%);border:12px solid #6b3a22;box-shadow:inset 0 6px 18px #0007,0 0 0 3px #3b1d10,0 22px 30px #0008}
+.pile{position:absolute;left:50%;top:48%;width:24%;transform:translate(-50%,-50%)}
+.pile img{width:100%;display:block;border-radius:9px;box-shadow:0 5px 12px #0007}.pile img+img{position:absolute;inset:0}.pile img:nth-child(1){transform:rotate(-13deg)}.pile img:nth-child(2){transform:rotate(9deg)}
+.seat{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;min-height:0;width:var(--w)}
+.seat:active{transform:translate(-50%,-50%) scale(.92)}
+.seat img{width:var(--w);height:var(--w);border-radius:50%;border:3px solid #fff4df;box-shadow:0 5px 10px #0008}
+.seat span{max-width:calc(var(--w) + 18px);margin-top:-9px;padding:1px 8px;border-radius:10px;background:#0a2028;font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step{background:var(--glass);border:1px solid var(--edge);border-radius:24px;padding:8px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.step p{grid-column:1/-1;font-size:15px;font-weight:600}.num{font-size:36px}
+.step button{border-radius:22px;background:#fff4df;color:#8e0d1f;font-size:28px;line-height:1;font-weight:700}
+.deck{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.deck>*{text-align:center;font-size:14px;font-weight:600;position:relative}
+.deck img{width:100%;display:block;border-radius:11px;box-shadow:0 6px 12px #0007;margin-bottom:5px}
+.deck b{position:absolute;top:-7px;inset-inline-end:-4px;min-width:27px;height:27px;border-radius:14px;background:#fff4df;color:#8e0d1f;line-height:27px;font-size:15px}
+.deck [aria-pressed=false]{color:var(--soft)}.deck [aria-pressed=false] img{opacity:.62}
+.chip{display:flex;align-items:center;justify-content:center;gap:9px;align-self:center;padding:0 16px;font-size:15px;font-weight:600;border-radius:22px;background:var(--glass);border:1px solid var(--edge)}
+.chip i{width:22px;height:22px;border-radius:11px;border:2px solid #fff4df;display:grid;place-items:center;font:700 14px/1 sans-serif}.chip[aria-pressed=true] i{background:#fff4df;color:#8e0d1f}
+.bar{display:flex;justify-content:space-between;align-items:center}.bar button{width:44px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);font-size:20px}.bar b{font-size:17px;padding:8px 16px;border-radius:20px;background:var(--glass)}
+.who{display:flex;align-items:center;justify-content:center;gap:12px}.who img{width:62px;height:62px;border-radius:50%;border:3px solid #fff4df}.who h2{font-size:38px;overflow-wrap:anywhere;text-shadow:0 3px 10px #0009}.who p{font-size:15px}
+.stage{flex:1;display:grid;place-items:center;perspective:1200px;padding:6px 0}
+.card{position:relative;width:min(100%,300px,calc((100vh - 270px)*.714));min-width:210px;aspect-ratio:300/420;border-radius:26px;min-height:0;display:block;animation:deal .55s cubic-bezier(.2,.9,.25,1.1)}
+.card>img{width:100%;height:100%;display:block;border-radius:26px;box-shadow:0 24px 40px #000a}
+.card.turn{transform:rotateY(90deg);transition:transform .17s ease-in}
+.card.face{animation:flip .42s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes deal{from{transform:translateY(-90vh) rotate(-28deg)}}@keyframes flip{from{transform:rotateY(-90deg)}}
+.say{text-align:center;font-weight:600;min-height:62px;display:grid;place-items:center;text-shadow:0 2px 8px #000}
+.info{background:var(--glass);border:1px solid var(--edge);border-radius:22px;padding:10px 16px;text-align:center}
+.fin{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px}.fin h2{font-size:60px;text-shadow:0 4px 0 #8e0d1f,0 10px 22px #0009}.fin p{font-size:19px;text-shadow:0 2px 8px #000}
+.fan{width:100%;overflow:clip;overflow-clip-margin:20px;display:flex;justify-content:center;height:230px;padding-top:34px;direction:ltr}.fan img{flex:none;width:100px;height:140px;border-radius:12px;box-shadow:0 10px 18px #0009;margin-inline:-30px;transform-origin:50% 140%;transform:rotate(var(--r))}
+dialog{border:0;padding:0;background:none;color:inherit;width:min(430px,calc(100% - 24px))}dialog::backdrop{background:#04121899}
+dialog form,dialog div{background:#133b46;border:1px solid var(--edge);border-radius:32px;padding:22px 18px 18px;display:grid;gap:12px;justify-items:center;text-align:center}
+dialog img{width:92px;height:92px;border-radius:50%;border:4px solid #fff4df}
+dialog h2{font-size:32px}input{width:100%;min-height:56px;border-radius:28px;border:2px solid var(--edge);background:#0a2028;text-align:center;font-size:20px;-webkit-user-select:text;user-select:text}input::placeholder{color:var(--soft);opacity:1}
+@media(max-width:350px){.step{padding:6px}.num{font-size:27px}}
+.err{color:#ffc2c2;font-weight:600}.err:empty{display:none}
+</style>
+<style>
+#get{max-width:460px;min-height:100%;margin:auto;padding:max(30px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+#get>img{width:124px;border-radius:29px;align-self:center;box-shadow:0 14px 30px #0009}#get h1{font-size:54px;text-shadow:0 4px 0 #8e0d1f,0 10px 22px #0009}
+#get ol{list-style:none;margin:0;padding:0;display:grid;gap:9px;text-align:start}#get li{display:flex;align-items:center;gap:13px;background:#0a2028e0;border:1px solid var(--edge);border-radius:22px;padding:12px 14px}
+#get li b{flex:none;width:38px;height:38px;border-radius:19px;background:#fff4df;color:#8e0d1f;display:grid;place-items:center;font-size:19px}#get svg{width:26px;flex:none;margin-inline-start:auto}[hidden]{display:none!important}
+</style>
+<section id="get" hidden><img src="icon-192.png" alt=""><div><h1>المافيا</h1><p>نزّلها على جهازك وتشتغل بلا إنترنت</p></div>
+<ol id="ios"><li><b>1</b><span>افتح هاي الصفحة بـ Safari</span></li><li><b>2</b><span>اضغط زر المشاركة، وإذا ما تشوفه افتح قائمة النقاط الثلاث</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff4df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5l4-3.5 4 3.5M8 10H5v11h14V10h-3"/></svg></li><li><b>3</b><span>اختار «إضافة إلى الشاشة الرئيسية» وبعدها «إضافة»</span></li></ol>
+<p id="other" hidden>من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+<button class="go" id="inst" hidden>تنزيل اللعبة</button><button class="alt" id="web">العب هنا بدون تنزيل</button></section>
+<main id="app"></main>
+<dialog id="edit" aria-label="اسم اللاعب"><form method="dialog"><img id="eimg" alt=""><h2 id="etitle"></h2><input id="ename" maxlength="14" autocomplete="off" enterkeyhint="next" aria-label="اسم اللاعب"><p class="err" id="eerr" role="alert"></p><button class="go" type="submit" id="enext">اللاعب التالي</button><button class="alt" type="button" data-a="closeEdit">تم</button></form></dialog>
+<dialog id="ask" aria-labelledby="askt"><div><h2 id="askt">توقفون التوزيع؟</h2><p>الأدوار تنمسح، والأسماء تبقى.</p><button class="go" data-a="stay">كمّل اللعب</button><button class="alt" data-a="leave">إيقاف</button></div></dialog>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='mafia-v2';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uri=s=>'data:image/svg+xml,'+encodeURIComponent(s);
+
+/* ===== الرسوم ===== */
+const FEDORA='<path d="M3 30q29-12 58 0 3 5-4 5-25-7-50 0-7 0-4-5z"/><path d="M14 26Q15 6 23 6q9 5 18 0 8 0 9 20-18-6-36 0z"/><path d="M12 40h16q2 0 2 2 2-1 4 0 0-2 2-2h16q2 0 2 3-1 12-10 12-9 0-10-10-2-1-4 0-1 10-10 10-9 0-10-12 0-3 2-3z"/>';
+const BACK=uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420"><defs><linearGradient id="a" x2=".6" y2="1"><stop stop-color="#d42a40"/><stop offset="1" stop-color="#7f0c1f"/></linearGradient><pattern id="p" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h30v30H0z" fill="none" stroke="#fff4df" stroke-opacity=".2" stroke-width="2"/><circle cx="15" cy="15" r="3" fill="#fff4df" fill-opacity=".22"/></pattern></defs><rect width="300" height="420" rx="26" fill="#fff4df"/><rect x="12" y="12" width="276" height="396" rx="17" fill="url(#a)"/><rect x="12" y="12" width="276" height="396" rx="17" fill="url(#p)"/><rect x="24" y="24" width="252" height="372" rx="10" fill="none" stroke="#fff4df" stroke-width="2.5"/><circle cx="150" cy="210" r="78" fill="#7f0c1f" stroke="#fff4df" stroke-width="4"/><circle cx="150" cy="210" r="68" fill="none" stroke="#fff4df" stroke-opacity=".5" stroke-width="1.5"/><g fill="#fff4df" transform="translate(93 153) scale(1.78)">${FEDORA}</g></svg>`);
+
+const HEAD=(sk,sh)=>`<path fill="${sh}" d="M126 236h48v50q-24 22-48 0z"/><circle cx="95" cy="190" r="13" fill="${sk}"/><circle cx="205" cy="190" r="13" fill="${sh}"/><path fill="${sk}" d="M97 130h106v66q-3 62-53 68-50-6-53-68z"/><path fill="${sh}" d="M178 130h25v66q-3 62-53 68 34-34 28-134z"/>`;
+const EYES=(l,c='#23140f')=>`<g><ellipse cx="126" cy="186" rx="11" ry="${l}" fill="#fff"/><ellipse cx="174" cy="186" rx="11" ry="${l}" fill="#fff"/><circle cx="128" cy="186" r="5.5" fill="${c}"/><circle cx="176" cy="186" r="5.5" fill="${c}"/></g>`;
+const NOSE='<path d="M150 188q10 22 4 27-8 3-13-1" fill="none" stroke="#7c4128" stroke-width="4" stroke-linecap="round"/>';
+const BODY=(c,d)=>`<path fill="${c}" d="M14 420q2-108 92-128l44-14 44 14q90 20 92 128z"/><path fill="${d}" d="M194 292q90 20 92 128h-70q10-80-40-133z"/>`;
+const ART={
+mafia:{n:'مافيا',bg:['#e23a4b','#5c0a1a'],sky:'#7c1022',a:
+ BODY('#241a20','#150e13')+'<g stroke="#fff4df" stroke-opacity=".17" stroke-width="2"><path d="M46 340v80M74 310v110M102 300v120M200 300v120M228 310v110M256 340v80"/></g><path fill="#fff4df" d="m126 278 24 30 24-30 14 14-38 90-38-90z"/><path fill="#d9263c" d="m139 306 11-8 11 8-5 16 9 98h-30l9-98z"/><path fill="#33262d" d="M112 288 84 330l28 8-12 16 46 66-24-110zM188 288l28 42-28 8 12 16-46 66 24-110z"/><g fill="#e23a4b"><circle cx="92" cy="346" r="11"/><path d="M92 354l-4 18" stroke="#4d8a57" stroke-width="4"/></g><path fill="#a81a2e" d="M88 344q6-6 9 1-5 6-9-1z"/>'
+ +HEAD('#e0a176','#b87450')+EYES(6)+'<path fill="#23140f" d="M110 172l32 6v7l-32-5zM190 172l-32 6v7l32-5z"/>'+NOSE+'<path fill="#23140f" d="M150 222q-18-6-30 8 16 4 30-2 14 6 30 2-12-14-30-8z"/><path d="M134 240q18 4 32-4" fill="none" stroke="#7c3a28" stroke-width="4" stroke-linecap="round"/><path d="M190 200l-8 26" stroke="#8a4a35" stroke-width="3"/>'
+ +'<path fill="#0006" d="M97 150h106v26q-54-12-106 0z"/><path fill="#1a1217" d="M42 150q108-44 216 0 10 16-10 18-98-32-196 0-20-2-10-18z"/><path fill="#33262d" d="M86 138q2-94 38-94 26 18 52 0 36 0 38 94-64-20-128 0z"/><path fill="#1a1217" d="M176 44q36 0 38 94-18-6-34-8 8-50-4-86z"/><path fill="#d9263c" d="M86 138q64-20 128 0l-2-25q-62-18-124 0z"/>'},
+doctor:{n:'الطبيب',bg:['#5cc8c4','#0b5563'],sky:'#2b8f95',a:
+ '<path fill="#4a2417" d="M80 160q0-86 70-86t70 86v96q-20 22-44 14h-52q-24 8-44-14z"/>'+BODY('#f6fbfa','#c5dcdc')+'<path fill="#2fa7a6" d="m122 280 28 60 28-60-28 12z"/><path fill="#e1eeee" d="M116 284 88 326l22 10-10 14 46 70 4-76zM184 284l28 42-22 10 10 14-46 70-4-76z"/>'
+ +HEAD('#f0bd95','#cf8f68')+EYES(9,'#1d5a4e')+'<path d="M112 168q14-8 28-1M160 167q14-7 28 1" fill="none" stroke="#4a2417" stroke-width="5" stroke-linecap="round"/>'+NOSE+'<path fill="#c23a4a" d="M130 230q20 6 40 0-8 16-20 16t-20-16z"/>'
+ +'<g fill="none" stroke="#1d2a30" stroke-width="4"><circle cx="126" cy="186" r="19"/><circle cx="174" cy="186" r="19"/><path d="M145 184q5-4 10 0"/></g>'
+ +'<path fill="#5e2f1d" d="M92 180q-10-96 58-98 68 2 58 98-6-46-44-58-34 26-62 24-8 14-10 34z"/><path fill="none" stroke="#fff" stroke-width="9" d="M92 140q58-24 116 0"/><circle cx="150" cy="122" r="19" fill="#dff5f5" stroke="#8fb6ba" stroke-width="5"/><circle cx="150" cy="122" r="6" fill="#0b5563"/>'
+ +'<path fill="none" stroke="#1d2a30" stroke-width="7" d="M108 292q-8 60 32 72M192 292q8 60-52 72v14"/><circle cx="140" cy="388" r="14" fill="#c9d6d8" stroke="#1d2a30" stroke-width="6"/><path fill="#d9263c" d="M212 346h11v11h11v11h-11v11h-11v-11h-11v-11h11z"/>'},
+detective:{n:'المحقق',bg:['#f3b04b','#8a3d0c'],sky:'#b9651d',a:
+ BODY('#c08a52','#8f5f33')+'<path fill="#fff4df" d="m128 280 22 26 22-26 6 18-28 50-28-50z"/><path fill="#3b5a4a" d="m141 308 9-6 9 6 6 60h-30z"/><path fill="#d8a56c" d="M116 280 70 318l36 22-10 16 50 64 4-60zM184 280l46 38-36 22 10 16-50 64-4-60z"/>'
+ +HEAD('#d99a6c','#a9683f')+EYES(9,'#4a2b12')+'<path d="M110 170q14-10 30-2M160 164q14-10 28 0" fill="none" stroke="#5a3214" stroke-width="7" stroke-linecap="round"/>'+NOSE+'<path fill="#5a3214" d="M97 196q8 30 26 26 27-14 54 0 18 4 26-26 0 66-53 72-53-6-53-72z"/><path d="M136 238q14 7 28 0" fill="none" stroke="#f0c9a5" stroke-width="5" stroke-linecap="round"/>'
+ +'<path fill="#a8692f" d="M88 146q4-84 62-86 58 2 62 86-62-24-124 0z"/><path fill="#7d4a1d" d="M160 60q48 8 52 86-18-6-32-9 4-46-20-77z"/><path fill="none" stroke="#7d4a1d" stroke-width="5" d="M150 60v74M110 78q-10 24-10 58M88 112q62-22 124 0"/><path fill="#7d4a1d" d="M58 158q92-46 184 0 4 10-10 8-82-24-164 0-14 2-10-8z"/><circle cx="150" cy="59" r="8" fill="#7d4a1d"/>'
+ +'<path stroke="#3a1d0b" stroke-width="17" stroke-linecap="round" d="m244 356 28 44"/><circle cx="222" cy="316" r="42" fill="#dff5f5" fill-opacity=".9" stroke="#3a1d0b" stroke-width="11"/><path d="M196 306q8-20 28-20" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path fill="#a9683f" d="M222 372q16-12 40-6 10 14-4 24-20 10-36 2-8-10 0-20z"/>'},
+judge:{n:'القاضي',bg:['#c98fb0','#4a1d3c'],sky:'#84476a',a:
+ BODY('#2a1a26','#180e16')+'<path fill="#a81a2e" d="M112 286 84 420h32l20-120zM188 286l28 134h-32l-20-120z"/>'
+ +HEAD('#eab58d','#c28460')+EYES(7,'#37536b')+'<path d="M108 174l32-4M192 174l-32-4" stroke="#e9e1d3" stroke-width="9" stroke-linecap="round"/>'+NOSE+'<path d="M132 236q18-8 36 0" fill="none" stroke="#7c3a28" stroke-width="5" stroke-linecap="round"/><path d="M118 212q-6 8-4 18M182 212q6 8 4 18" fill="none" stroke="#a9683f" stroke-width="3"/>'
+ +'<g fill="#f7f1e4" stroke="#cfc4b0" stroke-width="3"><circle cx="86" cy="250" r="20"/><circle cx="82" cy="218" r="20"/><circle cx="80" cy="184" r="20"/><circle cx="84" cy="150" r="21"/><circle cx="214" cy="250" r="20"/><circle cx="218" cy="218" r="20"/><circle cx="220" cy="184" r="20"/><circle cx="216" cy="150" r="21"/><circle cx="104" cy="118" r="24"/><circle cx="196" cy="118" r="24"/><circle cx="128" cy="98" r="25"/><circle cx="172" cy="98" r="25"/><circle cx="150" cy="122" r="22"/></g>'
+ +'<path fill="#fff" d="m124 278 26 14 26-14 8 26-20 6 10 34-14-6-10 22-10-22-14 6 10-34-20-6z"/><g transform="rotate(-24 226 330)"><rect x="219" y="318" width="14" height="96" rx="6" fill="#a8692f"/><rect x="186" y="286" width="80" height="40" rx="8" fill="#8a4d20"/><path fill="#e8b64c" d="M198 286h9v40h-9zM245 286h9v40h-9z"/></g><path fill="#eab58d" d="M222 376q18-14 38-2 8 14-6 24-20 8-34-2-6-10 2-20z"/>'},
+citizen:{n:'مواطن',bg:['#7db8e0','#1c4a73'],sky:'#4583b0',a:
+ BODY('#3f7f62','#285a45')+'<path fill="#d8efe2" d="m124 280 26 30 26-30-8 44h-36z"/><path fill="#f0b43c" d="M104 270q46 34 92 0l12 22q-58 44-116 0z"/><path fill="#d18f1e" d="M176 300l26 74-26 8-16-76z"/>'
+ +HEAD('#e8b088','#bd7f58')+EYES(10,'#3a2415')+'<path d="M112 166q14-10 28-2M160 164q14-8 28 2" fill="none" stroke="#33190d" stroke-width="6" stroke-linecap="round"/>'+NOSE+'<path fill="#7c2f28" d="M128 230q22 8 44 0-6 20-22 20t-22-20z"/><path fill="#fff" d="M132 232q18 6 36 0l-3 6q-15 4-30 0z"/>'
+ +'<path fill="#33190d" d="M94 180q-8-34 4-46h104q12 12 4 46-6-20-10-28H104q-6 8-10 28z"/><path fill="#6a7f8c" d="M82 142q-8-72 72-74 74 0 66 70-68-20-138 4z"/><path fill="#4d6270" d="M170 69q58 8 50 69-16-4-30-5 6-34-20-64z"/><path fill="#3c4f5b" d="M78 148q70-34 146-8 2 14-10 14-66-16-126 6-12-2-10-12z"/>'
+ +'<circle cx="62" cy="352" r="52" fill="#ffdf8a" opacity=".35"/><path fill="none" stroke="#2a1a12" stroke-width="6" d="M42 322q20-40 40 0"/><path fill="#2a1a12" d="M36 320h52v10H36zM36 378h52v12H36z"/><path fill="#ffdf8a" d="M42 330h40v48H42z"/><path fill="#f08a2c" d="M62 340q14 16 0 32-14-16 0-32z"/>'}
+};
+const CARD={};
+for(const k in ART){const r=ART[k];CARD[k]=uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420"><defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="${r.bg[0]}"/><stop offset="1" stop-color="${r.bg[1]}"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop offset=".1" stop-color="${r.bg[1]}" stop-opacity="0"/><stop offset=".62" stop-color="${r.bg[1]}"/></linearGradient><clipPath id="c"><rect x="12" y="12" width="276" height="396" rx="17"/></clipPath></defs><rect width="300" height="420" rx="26" fill="#fff4df"/><g clip-path="url(#c)"><path fill="url(#a)" d="M0 0h300v420H0z"/><circle cx="150" cy="156" r="122" fill="#fff4df" opacity=".32"/><path fill="${r.sky}" opacity=".75" d="M0 270h40v-60h40v40h30v-20h90v-60l8-16 8 16v70h34v-30h50v220H0z"/><g transform="translate(0 -8)">${r.a}</g><path fill="url(#b)" d="M0 270h300v150H0z"/></g></svg>`)}
+/* وجوه اللاعبين حول الطاولة */
+const HAIR=['<path d="M24 46q-4-28 26-29 30 1 26 29-8-14-20-16-18 6-26 2-4 6-6 14z"/>','<path d="M20 70V44q2-28 30-28t30 28v26q-8 6-14 2V46q-20-2-28-12-4 10-6 14v24q-8 2-12-2z"/>','<path d="M22 46q0-14 6-18l2-10 10 5 10-8 8 8 12-4 2 12q6 4 6 15-10-14-28-14t-28 14z"/>','<path d="M22 42q4-24 28-24t28 24q8 2 6 6-34-10-68 0-2-4 6-6z"/>'];
+const SK=['#f0bd95','#d99a6c','#b87650','#e8b088','#8f5a3a'],HC=['#2a1710','#5e2f1d','#1c1c22','#a8622a','#6d6a6a'],SH=['#e8a53a','#3f8f9b','#d9566a','#5d8fc4','#6aa06f','#c98fb0','#e07a4a'];
+const face=i=>uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="${SH[(i*3+2)%7]}" d="M0 0h100v100H0z"/><path fill="#000" opacity=".22" d="M0 0h100v100H0z"/><path fill="${SH[(i*3+5)%7]}" d="M10 100q2-22 40-24 38 2 40 24z"/><path fill="${SK[(i*2)%5]}" d="M42 66h16v14q-8 8-16 0zM27 38h46v16q-2 24-23 26-21-2-23-26z"/><path fill="#000" opacity=".14" d="M62 38h11v16q-2 24-23 26 16-14 12-42z"/><circle cx="41" cy="52" r="3.4" fill="#23140f"/><circle cx="60" cy="52" r="3.4" fill="#23140f"/><path d="M42 65q8 ${i%3?6:1} 16 0" fill="none" stroke="#7c3a28" stroke-width="3" stroke-linecap="round"/><g fill="${HC[(i*3+1)%5]}">${HAIR[i%4]}</g>${i%5===3?'<g fill="none" stroke="#23140f" stroke-width="2.5"><circle cx="41" cy="52" r="8"/><circle cx="60" cy="52" r="8"/></g>':''}</svg>`);
+
+const INFO={mafia:'بالليل تختارون ضحية، وبالنهار مثّل نفسك بريء.',doctor:'كل ليلة احمِ شخص واحد من القتل.',detective:'كل ليلة اسأل عن شخص: مافيا لو لا؟',judge:'انت تدير اللعبة. عرّف نفسك للكل من يخلص التوزيع.',citizen:'ناقش وصوّت حتى تطلعون المافيا.'};
+
+/* ===== اللعبة ===== */
+let S={ph:'setup',cfg:{n:8,m:2,judge:true,doc:true,det:true,know:true,names:[]},roles:[],i:0,open:false};
+let ed=0,busy=false;
+const raw=i=>(S.cfg.names[i]||'').trim(),nm=i=>raw(i)||'لاعب '+(i+1);
+const maxM=()=>Math.floor((S.cfg.n-S.cfg.judge-1)/2),fit=()=>S.cfg.m=Math.min(S.cfg.m,maxM());
+const rnd=n=>{const lim=Math.floor(2**32/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const buzz=()=>{try{window.webkit?.messageHandlers?.haptic?.postMessage('tap');navigator.vibrate?.(12)}catch(e){}};
+const dup=()=>{const seen=new Set();for(let i=0;i<S.cfg.n;i++){if(seen.has(nm(i)))return i;seen.add(nm(i))}return -1};
+const openEdit=(i,msg='')=>{ed=i;$('eimg').src=face(i);$('etitle').textContent='لاعب '+(i+1);$('ename').value=S.cfg.names[i]||'';$('ename').placeholder='اكتب الاسم';$('eerr').textContent=msg;$('enext').hidden=i>=S.cfg.n-1;if(!$('edit').open)$('edit').showModal();$('ename').focus()};
+const A={
+ n(v){S.cfg.n=Math.min(20,Math.max(4,S.cfg.n+v));fit()},
+ m(v){S.cfg.m=Math.min(maxM(),Math.max(1,S.cfg.m+v))},
+ tog(k){S.cfg[k]=!S.cfg[k];fit()},
+ seat(i){openEdit(i)},
+ closeEdit(){$('edit').close()},
+ start(){
+  const c=S.cfg,d=dup();if(d>=0){openEdit(d,'هذا الاسم مكرر، اكتب اسم ثاني.');return}
+  const r=Array(c.m).fill('mafia');if(c.judge)r.push('judge');if(c.doc)r.push('doctor');if(c.det)r.push('detective');
+  while(r.length<c.n)r.push('citizen');
+  for(let i=r.length-1;i>0;i--){const j=rnd(i+1);[r[i],r[j]]=[r[j],r[i]]}
+  Object.assign(S,{ph:'deal',roles:r,i:0,open:false});
+ },
+ open(){S.open=true},
+ next(){S.open=false;if(++S.i>=S.roles.length)Object.assign(S,{ph:'end',roles:[],i:0})},
+ quit(){S.open=false;$('ask').showModal()},stay(){$('ask').close()},leave(){$('ask').close();A.setup()},
+ setup(){Object.assign(S,{ph:'setup',roles:[],i:0,open:false})}
+};
+const img=(s,a='')=>`<img src="${s}" alt="${a}" draggable="false">`;
+const step=(k,t,v,lo,hi)=>`<div class="step"><p>${t}</p><button data-a="${k}" data-v="1" aria-label="زيادة ${t}" ${v>=hi?'disabled':''}>+</button><output class="num">${v}</output><button data-a="${k}" data-v="-1" aria-label="تقليل ${t}" ${v<=lo?'disabled':''}>−</button></div>`;
+const V={
+ setup(){const c=S.cfg,w=c.n<=8?60:c.n<=12?50:41;
+  const seats=Array.from({length:c.n},(_,i)=>{const t=-Math.PI/2+i*2*Math.PI/c.n;return `<button class="seat" data-a="seat" data-v="${i}" aria-label="${esc(nm(i))}، تغيير الاسم" style="--w:${w}px;left:${50+42*Math.cos(t)}%;top:${49+40*Math.sin(t)}%">${img(face(i))}${c.n<=12?`<span>${esc(nm(i))}</span>`:''}</button>`}).join('');
+  const tg=(k,r)=>`<button data-a="tog" data-v="${k}" aria-pressed="${c[k]}">${img(c[k]?CARD[r]:BACK)}${ART[r].n}</button>`;
+  return `<h1 class="logo">المافيا</h1>
+  <div class="table"><div class="felt"></div><div class="pile" aria-hidden="true">${img(BACK)}${img(BACK)}</div>${seats}</div>
+  <div class="steps">${step('n','اللاعبين',c.n,4,20)}${step('m','المافيا',c.m,1,maxM())}</div>
+  <div class="deck"><div>${img(CARD.mafia)}<b>${c.m}</b>مافيا</div>${tg('judge','judge')}${tg('doc','doctor')}${tg('det','detective')}<div>${img(CARD.citizen)}<b>${c.n-c.m-c.judge-c.doc-c.det}</b>مواطن</div></div>
+  <button class="chip" data-a="tog" data-v="know" aria-pressed="${c.know}"><i>${c.know?'✓':''}</i>المافيا تعرف بعضها</button>
+  <button class="go" data-a="start">وزّع البطاقات</button>`},
+ deal(){const k=S.roles[S.i],last=S.i===S.roles.length-1;
+  const mates=S.cfg.know&&k==='mafia'?S.roles.map((x,i)=>i).filter(i=>i!==S.i&&S.roles[i]==='mafia').map(i=>esc(nm(i))):[];
+  return `<div class="bar"><button data-a="quit" aria-label="إيقاف">✕</button><b>${S.i+1} من ${S.roles.length}</b></div>
+  <div class="who">${img(face(S.i))}<h2>${esc(nm(S.i))}</h2></div>
+  <div class="stage">${S.open?`<div class="card face">${img(CARD[k])}<style>.nm{position:absolute;inset:auto 22px 22px;text-align:center}.nm h2{font-size:54px;text-shadow:0 3px 0 #0005}</style><div class="nm"><h2>${ART[k].n}</h2></div></div>`:`<button class="card" id="back" data-a="open" aria-label="اقلب البطاقة">${img(BACK)}</button>`}</div>
+  ${S.open?`<div class="info"><p>${INFO[k]}</p>${mates.length?`<p><b>وياك: ${mates.join('، ')}</b></p>`:''}</div><button class="go" data-a="next">${last?'اخفي البطاقة':'اخفي ومرّر الموبايل'}</button>`:`<p class="say">الموبايل بيد ${esc(nm(S.i))} بس. اضغط البطاقة حتى تنقلب.</p>`}`},
+ end(){return `<div class="fin"><div class="fan" aria-hidden="true">${[-28,-14,0,14,28].map(r=>`<img src="${BACK}" alt="" style="--r:${r}deg">`).join('')}</div><h2>بدت اللعبة</h2><p>${S.cfg.judge?'الكل عرف دوره. القاضي يعرّف نفسه ويبدي الليل.':'الكل عرف دوره. غمضوا عيونكم.'}</p></div>
+  <button class="go" data-a="start">جولة جديدة</button><button class="alt" data-a="setup">رجوع للطاولة</button>`}
+};
+const draw=()=>{$('app').innerHTML=V[S.ph]();save()};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled||busy)return;
+ const v=b.dataset.v,act=b.dataset.a,k=S.ph+S.i+S.open;buzz();
+ if(act==='open'&&!calm.matches){busy=true;b.classList.add('turn');setTimeout(()=>{busy=false;if(document.hidden||S.ph!=='deal')return draw();S.open=true;draw()},170);return}
+ A[act](/^-?\d+$/.test(v)?+v:v);
+ if(act==='seat'||act==='stay')return;
+ draw();
+ if(k!==S.ph+S.i+S.open)scrollTo(0,0);
+ else if(!document.querySelector('dialog[open]'))[...document.querySelectorAll('#app [data-a]')].find(x=>x.dataset.a===act&&x.dataset.v===v)?.focus({preventScroll:true});
+});
+$('ename').addEventListener('input',e=>{S.cfg.names[ed]=e.target.value;$('eerr').textContent='';save()});
+$('edit').addEventListener('submit',e=>{if(ed<S.cfg.n-1){e.preventDefault();openEdit(ed+1)}});
+$('edit').addEventListener('close',()=>{if(S.ph==='setup')draw()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.open){S.open=false;draw()}});
+// يصلّح أي حفظ قديم أو ناقص، حتى ما تطلع NaN
+const clean=s=>{
+ const c=s.cfg,num=(v,d)=>Number.isInteger(v)?v:d,on=(v,d)=>typeof v==='boolean'?v:d;
+ const g={n:Math.min(20,Math.max(4,num(c.n,8))),m:0,judge:on(c.judge,c.judge!=='none'),doc:on(c.doc,true),det:on(c.det,true),know:on(c.know,true),names:Array.isArray(c.names)?c.names.map(x=>typeof x==='string'?x:''):[]};
+ g.m=Math.max(1,Math.min(num(c.m,Math.round(g.n/4)),Math.floor((g.n-g.judge-1)/2)));
+ const r=s.roles,live=s.ph==='deal'&&Array.isArray(r)&&r.length===g.n&&r.every(k=>ART[k])&&r[s.i];
+ return {ph:live?'deal':s.ph==='end'&&Array.isArray(r)?'end':'setup',cfg:g,roles:live?r:[],i:live?s.i:0,open:false};
+};
+const boot=d=>{try{const s=d?.ph?d:JSON.parse(localStorage.getItem(KEY));if(s&&s.cfg)S=clean(s)}catch(e){}S.open=false;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const show=x=>{$('get').hidden=!x;$('app').hidden=x};
+show(!app);$('ios').hidden=!ios;$('other').hidden=ios;
+$('web').onclick=()=>show(false);
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false;$('other').hidden=true});
+$('inst').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('inst').hidden=true};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
